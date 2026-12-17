@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>Rumbo Sur — CFMOTO 700 CL-X Adventure</title>
+    <style>
+      /*FONTS*/
+      :root {
+        --accent: #ffb525;
+        --white: #fffbee;
+        --gap: clamp(18px, 3.9vw, 72px);
+        --side: 6.15vw;
+        --type: barlow-condensed, Impact, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        background: #131d25;
+        color: var(--white);
+        overflow: hidden;
+        font:
+          600 16px barlow,
+          sans-serif;
+        touch-action: none;
+        user-select: none;
+      }
+      body > canvas,
+      .layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        pointer-events: none;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      svg {
+        display: block;
+        width: 1.4em;
+        height: 1.4em;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        flex-shrink: 0;
+      }
+      button {
+        cursor: pointer;
+        pointer-events: auto;
+        background: none;
+        padding: 0;
+        border: 0;
+        font: inherit;
+        color: inherit;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        transition:
+          background-color 0.15s,
+          transform 0.15s,
+          color 0.15s;
+      }
+      button:focus-visible {
+        outline: 2px solid white;
+        outline-offset: 4px;
+      }
+      button:active {
+        transform: scale(0.96);
+      }
+      #grade {
+        background:
+          radial-gradient(ellipse at 53% 44%, transparent 50%, #08132436),
+          linear-gradient(0deg, #050d1617, transparent 27%);
+        mix-blend-mode: multiply;
+      }
+      #tools {
+        display: flex;
+        gap: 10px;
+        position: absolute;
+        right: var(--gap);
+        top: 4.3vh;
+        z-index: 3;
+      }
+      .square {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #08151dcc;
+        border: 1px solid #fffbeb55;
+        color: #fff;
+      }
+      .square:hover,
+      .secondary:hover,
+      .touch:active,
+      .touch.on {
+        background: #fcf6e9;
+        color: #11191d;
+      }
+      .square svg {
+        width: 21px;
+        height: 21px;
+      }
+      #intro {
+        background:
+          linear-gradient(
+            90deg,
+            #08141cf5 0%,
+            #0a161fdb 14%,
+            #0c151e9c 31%,
+            #0d191e38 47%,
+            transparent 62%
+          ),
+          linear-gradient(0deg, #040e19af, transparent 24%);
+      }
+      #brand {
+        position: absolute;
+        left: var(--side);
+        top: 5.25vh;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: clamp(11px, 1vw, 16px);
+        letter-spacing: 0.22em;
+        font-weight: 700;
+      }
+      #brand svg {
+        width: 65px;
+        height: 32px;
+        color: var(--accent);
+        stroke-width: 3;
+        stroke-linecap: square;
+        stroke-linejoin: miter;
+      }
+      #brand b {
+        color: var(--accent);
+        font-size: 14px;
+        margin: 0 3px;
+      }
+      #title {
+        position: absolute;
+        left: var(--side);
+        top: 49.7%;
+        transform: translateY(-50%);
+      }
+      h1 {
+        font: italic 800 min(13.7vw, 20.5vh)/0.82 var(--type);
+        letter-spacing: -0.033em;
+        margin: 0 0 0 -0.023em;
+        filter: drop-shadow(0 5px 16px #0001);
+      }
+      h1 span {
+        display: block;
+        width: fit-content;
+        position: relative;
+        padding-right: 0.11em;
+      }
+
+      .gold {
+        color: var(--accent);
+      }
+      #model {
+        margin: 3.2vh 0 0 0.16em;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font: 700 clamp(16px, min(1.8vw, 3.1vh), 31px)/1 var(--type);
+        letter-spacing: 0.074em;
+      }
+      #model::before {
+        content: '';
+        width: 1.77em;
+        height: 3px;
+        background: var(--accent);
+      }
+      #actions {
+        display: flex;
+        gap: 25px;
+        align-items: center;
+        margin-top: 6.25vh;
+      }
+      .primary {
+        font: 700 clamp(18px, min(1.68vw, 3vh), 28px) var(--type);
+        color: #171b1e;
+        background: var(--accent);
+        padding: 0 1.39em 0 1.3em;
+        height: 2.84em;
+        letter-spacing: 0.046em;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%);
+        gap: 1.24em;
+      }
+      .primary:hover {
+        background: #ffcb55;
+        transform: translateX(3px);
+      }
+      .primary svg {
+        width: 1.15em;
+        stroke-width: 2.45;
+      }
+      .plain {
+        font-weight: 700;
+        font-size: clamp(14px, 1.16vw, 18px);
+        gap: 9px;
+        padding: 10px 0;
+      }
+      .plain:hover {
+        color: var(--accent);
+      }
+      #facts {
+        position: absolute;
+        left: var(--side);
+        bottom: 5.85vh;
+        display: flex;
+        gap: 1.55em;
+        text-transform: uppercase;
+        font-size: clamp(11px, 1vw, 16px);
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+      #facts div {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      #facts div + div {
+        border-left: 1px solid #fff6;
+        padding-left: 1.5em;
+      }
+      #facts svg {
+        width: 1.52em;
+        height: 1.52em;
+        color: var(--accent);
+      }
+      #hud {
+        background: linear-gradient(#08132188, transparent 20%, transparent 71%, #08101888);
+        filter: drop-shadow(0 2px 3px #06080d77);
+      }
+      #stage {
+        position: absolute;
+        top: 4.15vh;
+        left: var(--gap);
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+      #stage b,
+      #gear {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--accent);
+        font: italic 800 26px var(--type);
+        color: #121a20;
+        width: 42px;
+        height: 45px;
+        clip-path: polygon(0 0, 100% 0, 100% 82%, 82% 100%, 0 100%);
+      }
+      .micro {
+        font:
+          700 12px barlow,
+          sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      #stage strong {
+        display: block;
+        font: 700 clamp(21px, 2vw, 34px)/1 var(--type);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      #stage small {
+        font-size: 11px;
+        display: block;
+        margin-bottom: 5px;
+      }
+      #progress {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 4.47vh;
+        width: min(29vw, 500px);
+      }
+      #track {
+        position: relative;
+        height: 4px;
+        background: #ffffff59;
+        display: flex;
+        align-items: center;
+        gap: 0;
+        margin: 8px 0 10px;
+      }
+      #track i {
+        height: 100%;
+        background: var(--accent);
+      }
+      #track b {
+        position: absolute;
+        height: 9px;
+        width: 3px;
+        background: white;
+      }
+      #track u {
+        display: block;
+        width: 11px;
+        height: 11px;
+        transform: rotate(45deg);
+        background: var(--accent);
+        border: 1.7px solid #20282d;
+        margin-left: -5px;
+      }
+      #distance {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        color: #fff;
+      }
+      #telemetry {
+        position: absolute;
+        bottom: 5.6vh;
+        right: var(--gap);
+        width: clamp(166px, 16.3vw, 278px);
+        display: grid;
+        gap: 11px;
+      }
+      #rev {
+        transform: skew(-15deg);
+        display: flex;
+        gap: 3px;
+        height: 9px;
+      }
+      #rev i {
+        flex: 1;
+        background: #fff6;
+      }
+      #rev .lit {
+        background: var(--accent);
+      }
+      #rev .lit:nth-last-child(-n + 3) {
+        background: #ff5b35;
+      }
+      #dial {
+        display: flex;
+        align-items: end;
+        justify-content: end;
+        gap: 16px;
+      }
+      #speed {
+        font: italic 800 clamp(78px, 7.8vw, 136px)/0.84 var(--type);
+        padding: 0 0.04em 0.037em;
+        letter-spacing: -0.035em;
+      }
+      #gear {
+        font-size: 24px;
+        height: 33px;
+        width: 32px;
+        margin: 0 0 7px auto;
+      }
+      #terrain {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid #fff6;
+        padding-top: 9px;
+        font-size: 11px;
+      }
+      #timer {
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+      }
+      #nav {
+        position: absolute;
+        bottom: 3vh;
+        left: 2.3vw;
+        width: clamp(172px, min(20vw, 31vh), 320px);
+      }
+      #notice,
+      #tip {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 10px 18px;
+        background: #081419de;
+        border-radius: 4px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      #notice {
+        top: 16%;
+        font-size: 17px;
+        max-width: 95vw;
+      }
+      #notice svg {
+        color: var(--accent);
+        width: 20px;
+      }
+      #tip {
+        bottom: 6.3%;
+        font-size: 15px;
+        bottom: 4.1%;
+      }
+      #tip svg {
+        width: 16px;
+        height: 16px;
+      }
+      #intro,
+      #hud {
+        transition: opacity 0.26s;
+      }
+      #flash {
+        box-shadow: inset 0 0 12vw #e64617d9;
+        opacity: 0;
+        transition: opacity 0.18s;
+      }
+      #modal {
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #07121c8c;
+        backdrop-filter: blur(8px);
+        padding: 4vh 4vw;
+      }
+      .panel {
+        background: #101d25f5;
+        max-width: 100%;
+        width: 446px;
+        padding: clamp(21px, 4.5vh, 46px);
+        box-shadow: 0 20px 66px #08131d80;
+        max-height: 92vh;
+        overflow: auto;
+        touch-action: pan-y;
+        border-top: 4px solid var(--accent);
+      }
+      h2 {
+        font: italic 800 clamp(36px, 6vh, 63px)/1 var(--type);
+        text-transform: uppercase;
+        margin: 9px 0 24px;
+      }
+      .controls > div,
+      #stats > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 11px 0;
+        border-bottom: 1px solid #ffffff26;
+        gap: 9px;
+      }
+      kbd {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font: 700 13px barlow;
+        border-radius: 4px;
+        min-width: 26px;
+        padding: 0 6px;
+        height: 26px;
+        border: 1px solid #ffffff98;
+        background: #ffffff14;
+      }
+      .panel .primary {
+        margin-top: 28px;
+        width: 100%;
+        font-size: 20px;
+      }
+      .secondary {
+        display: flex;
+        margin-top: 11px;
+        border: 1px solid #fff4;
+        padding: 12px;
+        width: 100%;
+      }
+      .panel p {
+        margin-top: 16px;
+        line-height: 1.45;
+        color: #c2cdd2;
+      }
+      #touch {
+        position: absolute;
+        bottom: 4vh;
+        width: 100%;
+        display: none;
+        justify-content: space-between;
+        padding: 0 4vw;
+      }
+      .touch {
+        height: 70px;
+        width: 70px;
+        margin: 4px;
+        background: #0817248f;
+        color: white;
+        border: 1px solid #fffc;
+        border-radius: 50%;
+      }
+      .touch svg {
+        width: 32px;
+        height: 32px;
+      }
+      #load {
+        position: fixed;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        inset: 0;
+        background: #0e1b23;
+        z-index: 10;
+      }
+      #load .micro {
+        margin: 18px;
+      }
+      @media (max-width: 860px) {
+        #actions {
+          gap: 16px;
+        }
+        #tools {
+          gap: 6px;
+        }
+        .square {
+          height: 37px;
+          width: 37px;
+        }
+        #brand svg {
+          width: 50px;
+        }
+        #stage {
+          gap: 9px;
+        }
+        #stage b {
+          width: 31px;
+          height: 36px;
+          font-size: 19px;
+        }
+        #stage small {
+          font-size: 9px;
+        }
+        #stage strong {
+          font-size: 17px;
+        }
+        #telemetry {
+          width: 142px;
+        }
+        #speed {
+          font-size: 61px;
+        }
+        #nav {
+          width: 155px;
+        }
+      }
+      @media (pointer: coarse) {
+        #touch {
+          display: flex;
+        }
+        #tip {
+          display: none;
+        }
+        #nav {
+          bottom: calc(4vh + 79px);
+          width: 118px;
+        }
+        #telemetry {
+          bottom: calc(4vh + 87px);
+          width: 116px;
+        }
+        #dial {
+          gap: 8px;
+        }
+        #speed {
+          font-size: 50px;
+        }
+        #gear {
+          font-size: 16px;
+          width: 23px;
+          height: 21px;
+        }
+        #terrain {
+          font-size: 9px;
+        }
+        #timer {
+          font-size: 10px;
+        }
+        #rev {
+          height: 6px;
+        }
+      }
+      @media (max-aspect-ratio: 1/1) {
+        #intro {
+          background:
+            linear-gradient(168deg, #0b1924ee, transparent 63%),
+            linear-gradient(0deg, #030c16dc, transparent 26%);
+        }
+        #brand {
+          top: 3.35vh;
+          font-size: 10px;
+          gap: 8px;
+        }
+        #tools {
+          top: 3vh;
+        }
+        #title {
+          top: 14vh;
+          transform: none;
+        }
+        h1 {
+          font-size: min(18vw, 11vh);
+        }
+        #model {
+          font-size: 14px;
+          margin-top: 1.6vh;
+        }
+        #actions {
+          position: fixed;
+          bottom: 10.35vh;
+          left: var(--side);
+          margin: 0;
+        }
+        #facts {
+          font-size: 9px;
+          gap: 1em;
+          bottom: 4vh;
+        }
+        #facts div + div {
+          padding-left: 1em;
+        }
+        #progress {
+          width: 90%;
+          top: 11vh;
+        }
+        #notice {
+          top: 18%;
+          font-size: 14px;
+        }
+        .touch {
+          width: 57px;
+          height: 57px;
+          margin: 1px;
+        }
+        #hud #telemetry {
+          bottom: calc(4vh + 64px);
+        }
+        #tip {
+          font-size: 13px;
+        }
+        #brand svg {
+          width: 42px;
+        }
+      }
+      @media (max-height: 540px) and (orientation: landscape) {
+        #brand {
+          top: 3vh;
+        }
+        #brand svg {
+          width: 44px;
+        }
+        #facts {
+          bottom: 4vh;
+          font-size: 10px;
+        }
+        #title {
+          top: 51%;
+        }
+        h1 {
+          font-size: 19vh;
+        }
+        #model {
+          font-size: 14px;
+        }
+        #actions {
+          margin-top: 4vh;
+        }
+        .primary {
+          font-size: 16px;
+          height: 2.48em;
+        }
+        #notice {
+          top: 19%;
+          padding: 6px 10px;
+          font-size: 13px;
+        }
+        #nav {
+          width: 102px;
+        }
+        #progress {
+          width: 26vw;
+        }
+        #telemetry {
+          gap: 4px;
+        }
+        #tip {
+          bottom: 3%;
+        }
+        .touch {
+          width: 53px;
+          height: 53px;
+        }
+        #hud #telemetry,
+        #nav {
+          bottom: 24vh;
+        }
+      }
+      .bars {
+        display: inline-flex;
+        margin-left: 0.108em;
+        gap: 0.036em;
+        transform: skew(-12deg);
+      }
+      .bars i {
+        height: 0.694em;
+        background: var(--accent);
+        width: 0.098em;
+      }
+      .bars i:nth-child(2) {
+        opacity: 0.64;
+      }
+      .bars i:nth-child(3) {
+        opacity: 0.34;
+      }
+      #help {
+        background: #0a151ed9;
+        border: 1px solid #fffbeb55;
+        padding: 0 18px;
+        border-radius: 24px;
+        height: 44px;
+        color: white;
+      }
+      #help:hover {
+        background: var(--white);
+        color: #11191d;
+      }
+      #openStudio {
+        border: 1px solid #fffcee8a;
+        background: #0f192695;
+        padding: 0 1.12em;
+        font: 700 clamp(17px, min(1.58vw, 2.8vh), 26px) var(--type);
+        height: 3.04em;
+        letter-spacing: 0.046em;
+        gap: 0.55em;
+      }
+      #openStudio:hover {
+        background: var(--white);
+        color: #11191d;
+      }
+      #actions {
+        gap: 14px;
+      }
+      #studio {
+        color: #19252e;
+      }
+      #studioTop {
+        position: absolute;
+        top: 4.2vh;
+        left: var(--gap);
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+      #studioTop h2 {
+        font-size: clamp(23px, 2.35vw, 42px);
+        margin: 4px 0 0;
+        letter-spacing: -0.016em;
+      }
+      #studioTop .micro {
+        font-size: 11px;
+        color: #3f5362;
+      }
+      #orbit {
+        pointer-events: auto;
+        cursor: grab;
+        touch-action: none;
+      }
+      #orbit:active {
+        cursor: grabbing;
+      }
+      #zoomTools,
+      #choose {
+        position: absolute;
+        display: flex;
+        border-radius: 7px;
+        gap: 4px;
+        padding: 5px;
+        background: #101c25ef;
+        box-shadow: 0px 4px 22px #0c141826;
+        color: white;
+      }
+      #zoomTools {
+        right: var(--gap);
+        top: 50%;
+        transform: translateY(-50%);
+        flex-direction: column;
+      }
+      #zoomTools button {
+        height: 38px;
+        width: 38px;
+        border-radius: 4px;
+      }
+      #zoomTools svg {
+        width: 20px;
+      }
+      #choose {
+        bottom: 4.5vh;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+      }
+      #choose button {
+        font:
+          700 15px barlow,
+          sans-serif;
+        padding: 12px 24px;
+        border-radius: 4px;
+        min-width: 124px;
+      }
+      #studio button[aria-pressed='true'] {
+        background: var(--accent);
+        color: #101921;
+      }
+      #zoomTools button:hover,
+      #choose button:hover {
+        background: #36424a;
+      }
+      #studioTip {
+        position: absolute;
+        left: var(--gap);
+        bottom: 5.8vh;
+        font-size: 14px;
+        max-width: min(221px, 20vw);
+        line-height: 1.41;
+        color: #273946;
+      }
+      @media (max-width: 890px) {
+        #help {
+          height: 37px;
+          width: 37px;
+          border-radius: 50%;
+          padding: 0;
+        }
+        #help span {
+          display: none;
+        }
+        #studioTip {
+          display: none;
+        }
+        #openStudio {
+          font-size: 16px;
+          height: 2.82em;
+        }
+        #actions {
+          gap: 9px;
+        }
+        #choose button {
+          padding: 9px 16px;
+          min-width: 95px;
+          font-size: 14px;
+        }
+      }
+      @media (max-aspect-ratio: 1/1) {
+        #studioTop {
+          left: 5vw;
+          gap: 12px;
+        }
+        #studioTop h2 {
+          font-size: clamp(20px, 5.4vw, 31px);
+        }
+        #studioTop .micro {
+          font-size: 10px;
+        }
+        #studioTip {
+          display: block;
+          max-width: none;
+          left: 50%;
+          transform: translateX(-50%);
+          bottom: 20vh;
+          font-size: 12px;
+          width: 80%;
+          text-align: center;
+        }
+        #zoomTools {
+          top: auto;
+          bottom: 12vh;
+          left: 50%;
+          right: auto;
+          transform: translateX(-50%);
+          flex-direction: row;
+        }
+        #choose {
+          bottom: 4vh;
+        }
+        #brand {
+          letter-spacing: 0.13em;
+        }
+        #start {
+          padding: 0 15px;
+          gap: 12px;
+        }
+        #openStudio {
+          height: 3.18em;
+          padding: 0 0.8em;
+        }
+      }
+      @media (max-height: 540px) and (orientation: landscape) {
+        #studioTop {
+          gap: 12px;
+        }
+        #studioTop h2 {
+          font-size: 21px;
+        }
+        #choose {
+          bottom: 2vh;
+        }
+        #choose button {
+          padding: 7px 12px;
+        }
+        #openStudio {
+          height: 2.48em;
+        }
+        #actions {
+          gap: 10px;
+        }
+      }
+      @media (max-width: 440px) {
+        #choose button {
+          font-size: clamp(11px, 3.4vw, 14px);
+          min-width: 0;
+          padding: 12px 2.5vw;
+        }
+      }
+      @media (max-width: 355px) {
+        #brand span {
+          font-size: 8px;
+        }
+        #actions button {
+          font-size: 14px;
+          height: 43px;
+        }
+        #brand svg {
+          width: 32px;
+        }
+        #model {
+          font-size: 12px;
+        }
+      }
+      #choose button[aria-pressed='true']:hover,
+      #zoomTools button[aria-pressed='true']:hover {
+        background: #ffcc61;
+        color: #101921;
+      }
+      #health {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        position: absolute;
+        left: var(--gap);
+        top: calc(4.15vh + 60px);
+        background: #101923cb;
+        border-radius: 4px;
+        color: #fffaf0;
+        padding: 7px 11px;
+        font:
+          700 11px barlow,
+          sans-serif;
+        letter-spacing: 0.09em;
+      }
+      #health svg {
+        color: var(--accent);
+        width: 16px;
+        height: 16px;
+      }
+      #numHits {
+        font-size: 12px;
+        letter-spacing: 0.045em;
+      }
+      #integrity {
+        display: flex;
+        gap: 3px;
+        transform: skew(-14deg);
+      }
+      #integrity i {
+        width: 12px;
+        height: 10px;
+        background: #eaf3fa4a;
+      }
+      #health[data-risk='1'] i:first-child {
+        background: var(--accent);
+      }
+      #health[data-risk='2'] i:nth-child(-n + 2) {
+        background: #ff6150;
+      }
+      #health[data-risk='2'] svg,
+      #health[data-risk='2'] #numHits {
+        color: #ff8066;
+      }
+      #health[data-risk='2'] {
+        background: #290e10e6;
+        outline: 1px solid #ff63468c;
+      }
+      #failureInfo {
+        position: absolute;
+        top: 48%;
+        transform: translateY(-50%);
+        text-align: center;
+        width: 100%;
+        padding: clamp(17px, 3.8vh, 40px) 0;
+        background: linear-gradient(90deg, #080809a8, #090909db 37%, #090909db 63%, #080809a8);
+        animation: reveal 0.57s 0.37s both;
+      }
+      #failureInfo h2 {
+        font: italic 800 min(12.2vw, 18vh)/0.98 var(--type);
+        letter-spacing: -0.036em;
+        color: #ec393b;
+        margin: 1.05vh 0 1.65vh;
+        text-shadow: 0 0.03em 0.18em #0008;
+        animation: stopTitle 0.46s 0.42s both;
+      }
+      #failurePlace {
+        font-size: clamp(10px, 1.03vw, 16px);
+        color: #e1dedb;
+        letter-spacing: 0.21em;
+      }
+      .reason {
+        font-size: clamp(15px, 1.55vw, 26px);
+        letter-spacing: 0.012em;
+        color: #fff;
+      }
+      #breakdown {
+        background:
+          radial-gradient(ellipse at 50% 48%, transparent 23%, #0b030586 86%),
+          linear-gradient(0deg, #080708ad, transparent 36%);
+        animation: reveal 0.51s both;
+        z-index: 10;
+      }
+      body.lost > canvas {
+        animation: finalFrame 1.08s both;
+      }
+      #failActions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2.6em;
+        position: absolute;
+        bottom: 9.5vh;
+        left: 0;
+        right: 0;
+        animation: reveal 0.5s 1.1s both;
+      }
+      #failActions .primary {
+        background: #f4f1e9;
+        gap: 13px;
+        color: #181818;
+        font-size: clamp(18px, 1.4vw, 26px);
+      }
+      #failActions .primary:hover {
+        background: var(--accent);
+      }
+      #failActions .plain {
+        font-size: clamp(15px, 1.28vw, 22px);
+      }
+      @keyframes finalFrame {
+        0% {
+          filter: grayscale(0.15) brightness(1.65) saturate(1.4);
+        }
+        18% {
+          filter: grayscale(0.6) brightness(1.23);
+        }
+        100% {
+          filter: grayscale(1) brightness(0.87) contrast(1.18);
+        }
+      }
+      @keyframes reveal {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes stopTitle {
+        0% {
+          opacity: 0;
+          transform: scale(1.4);
+          filter: blur(7px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+          filter: none;
+        }
+      }
+      @media (max-width: 860px), (max-height: 540px) {
+        #health {
+          top: calc(4.15vh + 45px);
+          font-size: 9px;
+          padding: 4px 7px;
+          gap: 6px;
+        }
+        #health svg {
+          width: 14px;
+          height: 14px;
+        }
+        #integrity i {
+          width: 9px;
+          height: 8px;
+        }
+        #notice {
+          font-size: 13px;
+          white-space: normal;
+          text-align: center;
+          min-width: max-content;
+        }
+      }
+      @media (max-aspect-ratio: 1/1) {
+        #health {
+          top: 16.5vh;
+        }
+        #notice {
+          top: 22vh;
+          white-space: normal;
+          min-width: 76%;
+          padding: 9px 11px;
+        }
+        #failureInfo {
+          padding: 4.4vh 3vw;
+        }
+        #failureInfo h2 {
+          font-size: 12.7vw;
+        }
+        #failurePlace {
+          letter-spacing: 0.09em;
+        }
+        #failActions {
+          gap: 19px;
+          bottom: 12vh;
+        }
+        #failActions .primary {
+          font-size: 16px;
+          padding: 0 15px;
+          gap: 7px;
+        }
+        #failActions .plain {
+          font-size: 14px;
+        }
+      }
+      @media (max-height: 540px) and (orientation: landscape) {
+        #failActions {
+          bottom: 5.2vh;
+        }
+        #failActions .primary {
+          height: 40px;
+        }
+        #notice {
+          min-width: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #breakdown,
+        #failureInfo,
+        #failActions,
+        #failureInfo h2,
+        body.lost > canvas {
+          animation-duration: 0.01s;
+          animation-delay: 0s;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="audio" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
+      <symbol id="road" viewBox="0 0 24 24">
+        <path d="m3 21 5-18m8 0 5 18M12 3v3m0 4v3m0 4v4" />
+      </symbol>
+      <symbol id="flag" viewBox="0 0 24 24">
+        <path d="M5 21V4c5-4 9 4 15 0v11c-7 4-9-4-15 0" />
+      </symbol>
+      <symbol id="peak" viewBox="0 0 24 24">
+        <path d="M1 20 11 4l5 9 2-4 5 11zM8 10l3 2 2-2" />
+      </symbol>
+      <symbol id="key" viewBox="0 0 24 24">
+        <rect x="1" y="5" width="22" height="14" rx="2" />
+        <path d="M5 9h.01M9 9h.01M13 9h.01M17 9h.01M5 12h.01M9 12h.01M13 12h.01M17 12h.01M8 15h8" />
+      </symbol>
+      <symbol id="alert" viewBox="0 0 24 24"><path d="M2 21 12 3l10 18zM12 10v4m0 3v.1" /></symbol>
+      <symbol id="pauseSym" viewBox="0 0 24 24">
+        <path d="M8 5v14m8-14v14" stroke-width="3.7" />
+      </symbol>
+    </svg>
+    <div class="layer" id="grade"></div>
+    <div id="intro" class="layer">
+      <div id="brand">
+        <svg viewBox="0 0 72 36">
+          <path d="m3 30 16-19 7 8L40 3l26 27H42L30 17M16 30l20-23m9 11 12 12M38 30H23l7-8" /></svg
+        ><span>PATAGONIA <b>·</b> ARGENTINA</span>
+      </div>
+      <div id="title">
+        <h1>
+          <span>RUMBO</span> <span class="gold">SUR<em aria-hidden="true" class="bars"><i></i><i></i><i></i></em></span>
+        </h1>
+        <div id="model">CFMOTO 700 CL-X ADVENTURE</div>
+        <div id="actions">
+          <button id="start" class="primary">
+            INICIAR VIAJE <svg><use href="#arrow" /></svg></button
+          ><button id="openStudio" title="Ver moto 3D (V)">
+            <svg viewBox="0 0 24 24">
+              <path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12L3 7m9 5 9-5" /></svg
+            >VER MOTO 3D
+          </button>
+        </div>
+      </div>
+      <div id="facts">
+        <div>
+          <svg><use href="#road" /></svg>8,4 km
+        </div>
+        <div>
+          <svg><use href="#flag" /></svg>4 tramos
+        </div>
+        <div>
+          <svg><use href="#peak" /></svg>Asfalto y ripio
+        </div>
+      </div>
+    </div>
+    <div id="hud" class="layer" hidden>
+      <div id="stage">
+        <b id="part"
+          ><svg style="width: 1.1em; height: 1.1em"><use href="#peak" /></svg
+        ></b>
+        <div>
+          <small class="micro gold">TRAMO <span id="counter">1 / 4</span></small
+          ><strong id="name">Ruta del Lago</strong>
+        </div>
+      </div>
+      <div id="health" aria-live="polite">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 20a2 2 0 1 1-2-3l9-9a6 6 0 0 1 7-6l-4 4 3 3 4-4a6 6 0 0 1-6 7L5 20Z" />
+        </svg>
+        IMPACTOS
+        <div id="integrity"><i></i><i></i><i></i></div>
+        <span id="numHits">0 / 3</span>
+      </div>
+      <div id="progress">
+        <div id="track">
+          <b style="left: 20.24%"></b><b style="left: 45.24%"></b><b style="left: 72.62%"></b
+          ><i id="advance"></i><u></u>
+        </div>
+        <div id="distance" class="micro"><span id="km">0,00 KM</span><span>8,40 KM</span></div>
+      </div>
+      <div id="telemetry">
+        <div id="rev"></div>
+        <div id="dial">
+          <span id="speed">0</span>
+          <div>
+            <b id="gear">N</b>
+            <div class="micro">KM/H</div>
+          </div>
+        </div>
+        <div class="micro" id="terrain">
+          <span id="surface" class="gold">ASFALTO</span><span id="timer">00:00,0</span>
+        </div>
+      </div>
+      <canvas width="520" height="440" id="nav"></canvas>
+      <div id="notice" hidden>
+        <svg><use id="symbol" href="#alert" /></svg><span id="note"></span>
+      </div>
+      <div id="tip"><kbd>W</kbd> o <kbd>↑</kbd> para acelerar</div>
+      <div id="touch">
+        <div>
+          <button aria-label="Izquierda" class="touch" data-key="ArrowLeft">
+            <svg style="transform: rotate(180deg)"><use href="#arrow" /></svg></button
+          ><button aria-label="Derecha" class="touch" data-key="ArrowRight">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <div>
+          <button aria-label="Frenar" class="touch" data-key="ArrowDown">
+            <svg style="transform: rotate(90deg)"><use href="#arrow" /></svg></button
+          ><button aria-label="Acelerar" class="touch" data-key="ArrowUp">
+            <svg style="transform: rotate(-90deg)"><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <section class="layer" id="studio" hidden>
+      <div class="layer" id="orbit" aria-label="Vista interactiva de la moto"></div>
+      <div id="studioTop">
+        <button id="leave" class="square" title="Volver (Esc)" aria-label="Volver al menú">
+          <svg style="transform: rotate(180deg)"><use href="#arrow" /></svg>
+        </button>
+        <div>
+          <div class="micro">Visor 3D &nbsp; / &nbsp; Revisión 7</div>
+          <h2>CFMOTO 700 CL-X Adventure</h2>
+        </div>
+      </div>
+      <div id="studioTip">Arrastrá para girar · Usá la rueda o dos dedos para acercarte</div>
+      <div id="zoomTools">
+        <button id="spin" title="Giro automático" aria-label="Giro automático" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 8C-2 11 2 17 12 17h4m-3-3 3 3-3 3M19 16C26 12 22 7 12 7H8m3 3L8 7l3-3" />
+          </svg>
+        </button>
+        <button id="plus" title="Acercar (+)" aria-label="Acercar">
+          <svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></svg>
+        </button>
+        <button id="minus" title="Alejar (-)" aria-label="Alejar">
+          <svg viewBox="0 0 24 24"><path d="M4 12h16" /></svg>
+        </button>
+        <button id="resetView" title="Restablecer vista (R)" aria-label="Restablecer vista">
+          <svg viewBox="0 0 24 24"><path d="M3 9V3m0 6h6m-6 0a9 9 0 1 1 1 8" /></svg>
+        </button>
+      </div>
+      <div id="choose" role="group" aria-label="Postura del piloto">
+        <button id="solo" aria-pressed="false">Solo moto</button>
+        <button id="rider" aria-pressed="true">Piloto sentado</button>
+        <button id="standing" aria-pressed="false">Piloto de pie</button>
+      </div>
+    </section>
+    <div id="tools">
+      <button id="help" class="plain" aria-label="Controles">
+        <svg><use href="#key" /></svg><span>Controles</span>
+      </button>
+      <button id="sound" title="Sonido (M)" aria-label="Sonido" class="square">
+        <svg><use id="speaker" href="#audio" /></svg></button
+      ><button
+        id="fullscreen"
+        title="Pantalla completa (F)"
+        aria-label="Pantalla completa"
+        class="square"
+      >
+        <svg><use href="#full" /></svg></button
+      ><button id="pause" title="Pausa (P)" aria-label="Pausa" class="square" hidden>
+        <svg><use href="#pauseSym" /></svg>
+      </button>
+    </div>
+    <section id="breakdown" class="layer" role="dialog" aria-label="Fin del viaje" hidden>
+      <div id="failureInfo">
+        <div class="micro" id="failurePlace"></div>
+        <h2>AVERÍA MECÁNICA</h2>
+        <div class="reason">El motor se detuvo tras el tercer impacto.</div>
+      </div>
+      <div id="failActions">
+        <button id="retry" class="primary">
+          <svg viewBox="0 0 24 24"><path d="M3 9V3m0 6h6m-6 0a9 9 0 1 1 1 8" /></svg>REINTENTAR
+        </button>
+        <button class="plain" id="exitRide">Menú principal</button>
+      </div>
+    </section>
+    <div id="flash" class="layer"></div>
+    <div id="modal" hidden>
+      <div class="panel" id="manual" hidden>
+        <div class="micro gold">RUMBO SUR</div>
+        <h2>Controles</h2>
+        <div class="controls">
+          <div>
+            Acelerar<span><kbd>W</kbd> <kbd>↑</kbd></span>
+          </div>
+          <div>
+            Frenar<span><kbd>S</kbd> <kbd>↓</kbd> <kbd>Espacio</kbd></span>
+          </div>
+          <div>
+            Girar<span><kbd>A</kbd> <kbd>D</kbd> &nbsp; <kbd>←</kbd> <kbd>→</kbd></span>
+          </div>
+          <div>Visor 3D desde el menú<kbd>V</kbd></div>
+          <div>Distancia de cámara<kbd>C</kbd></div>
+          <div>Volver al camino<kbd>R</kbd></div>
+          <div>
+            Pausa<span><kbd>P</kbd> <kbd>Esc</kbd></span>
+          </div>
+          <div>
+            Sonido / Pantalla completa<span><kbd>M</kbd> <kbd>F</kbd></span>
+          </div>
+        </div>
+        <p>
+          El tercer impacto provoca una avería y termina el viaje. Los daños se acumulan entre tramos.
+          Cerca del km 0,45 podés tomar el desvío de ripio a la derecha.
+        </p>
+        <button class="primary" id="back">VOLVER</button>
+      </div>
+      <div class="panel" id="stopped" hidden>
+        <div class="micro gold" id="where"></div>
+        <h2>En pausa</h2>
+        <button class="primary" id="continue">
+          SEGUIR VIAJE <svg><use href="#arrow" /></svg></button
+        ><button class="secondary" id="pauseHelp">Controles</button
+        ><button class="secondary" id="restart">Reiniciar viaje</button
+        ><button class="secondary" id="quit">Menú principal</button>
+      </div>
+      <div class="panel" id="finish" hidden>
+        <div class="micro gold">PATAGONIA &nbsp; / &nbsp; 8,4 KM</div>
+        <h2>¡Llegaste!</h2>
+        <div id="stats"></div>
+        <button class="primary" id="again">
+          VIAJAR DE NUEVO <svg><use href="#arrow" /></svg></button
+        ><button id="menu" class="secondary">Menú principal</button>
+      </div>
+    </div>
+    <div id="load"><div class="gold micro" id="loading">Cargando la ruta…</div></div>
+    <script>
+      window.addEventListener('error', function () {
+        if (!window.ready)
+          document.getElementById('loading').textContent =
+            'No se pudo iniciar el juego. Abrilo en Chrome con WebGL 2 y aceleración gráfica habilitados.';
+      });
+    </script>
+    <script>
+      /*GAME*/
+    </script>
+  </body>
+</html>
